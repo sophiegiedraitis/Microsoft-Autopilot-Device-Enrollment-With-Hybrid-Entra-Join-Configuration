@@ -175,7 +175,7 @@ and endpoint security policies.
 <h2>Phase 1 - Configuring the Virtual Network Environment</h2>
 
 <p>
-In this lab, we will need to put all of our virtual devices into bridge mode. Bridge mode will allow our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot devices configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server to its computer object can be placed in our domain server.
+In this lab, we will need to put all of our virtual devices into bridge mode. Bridge mode will allow our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot device configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server to its computer object can be placed in our domain server.
 </p>
 
 <h2> Configuring Our VMs for Bridge Mode</h2>
@@ -184,5 +184,22 @@ In this lab, we will need to put all of our virtual devices into bridge mode. Br
 
 <img width="612" height="545" alt="Screenshot 2026-12-13 181137" src="https://github.com/user-attachments/assets/c18d0719-c4c2-4cb4-ba13-83caaf961614" />
 <img width="778" height="695" alt="Screenshot 2026-12-13 181716" src="https://github.com/user-attachments/assets/fc219e83-fed1-4d36-9eff-8807d3b2fa47" />
+
+<p> Wer are now going to install the Vmware Bridge Protocol on our host machine. This will allow the virtual switch VMnet0 to bridge a virtual machine’s network adapter directly to a physical NIC, allowing the VM to obtain an IP on the same LAN as the host. On the host machine, go to ncpa.cpl and click on install and follow the instructions. </p>
+
+<img width="406" height="475" alt="Screenshot 2026-12-13 182154" src="https://github.com/user-attachments/assets/ea524769-75ff-4651-837d-247cb3ffaf7a" />
+
+
+<h2> Modifying the Networks DHCP Scope So We Can Assign a Static IP Address</h2>
+
+<p>In this lab, we are going to assign the DC1 domain server a static IP address now that it's configured under bridge mode. In the web browser, we navigated to the default gateway through its IP address (https://10.0.0.1) and logged in. Then under the Gateway tab, go to the local IP network section and note the DHCP scope. The DHCP scope was changed to end in 10.x.x.199. We can then assign the DC1 server to be 10.0.0.200 and the Sync1 server 10.0.0.201. This is to ensure that the servers don't end up having the IP address of another device whose IP address was assigned by the DHCP server.</p>
+
+<img width="881" height="511" alt="image (11)" src="https://github.com/user-attachments/assets/4396adfb-1aa0-49f9-aa71-1ba4eb845b7f" />
+
+<h2> Confirming Connectivity Between the Vms and Our Host Network</h2>
+
+<p> To test the connetivity between our vms and the host device, we first need to allow our vms to be able to ping the host device. This means allowing inbound ipv4 traffic into the host device. To do this, we can go to wf.msc to open up the firewall settings and then allow  </p>
+
+<img width="1188" height="810" alt="Screenshot 2026-12-13 184558" src="https://github.com/user-attachments/assets/b65f8fdc-aa28-4096-b7c5-ad588c9c196c" />
 
 
