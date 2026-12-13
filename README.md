@@ -202,4 +202,7 @@ In this lab, we will need to put all of our virtual devices into bridge mode. Br
 
 <img width="1188" height="810" alt="Screenshot 2026-12-13 184558" src="https://github.com/user-attachments/assets/b65f8fdc-aa28-4096-b7c5-ad588c9c196c" />
 
+<p>This is our network right now. On each vm, we will them ping the host machines IP address as well as the lenovo desktops IP address to confirm that they can be reached. The host machine and desktop should also be able to ping the vms</p>
+
+<img width="628" height="203" alt="Screenshot 2026-12-13 184653" src="https://github.com/user-attachments/assets/4f0cb532-20e9-48a0-b741-3f7bfa3e6b59" />
 
