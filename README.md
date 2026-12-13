@@ -178,4 +178,11 @@ and endpoint security policies.
 In this lab, we will need to put all of our virtual devices into bridge mode. Bridge mode will allow our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot devices configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server to its computer object can be placed in our domain server.
 </p>
 
+<h2> Configuring Our VMs for Bridge Mode</h2>
+
+<p> Within VMware Workstation Pro, go to Edit> Virtual Network Editor  and configure the default virtual switch that is used for bridge mode (vMnet0) to be connected to our host machines Wifi Adapter. Then within VMware Workstation Player, go into the settings for the VM and configure a custom network configuration setting to use VMnet0</p>
+
+<img width="612" height="545" alt="Screenshot 2026-12-13 181137" src="https://github.com/user-attachments/assets/c18d0719-c4c2-4cb4-ba13-83caaf961614" />
+<img width="778" height="695" alt="Screenshot 2026-12-13 181716" src="https://github.com/user-attachments/assets/fc219e83-fed1-4d36-9eff-8807d3b2fa47" />
+
 
