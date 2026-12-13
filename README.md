@@ -76,8 +76,106 @@
   <1i> A physical device to enroll into Autopilot (in this lab I am using a Lenovo Desktop)
 </ul>
 
+
+<h2>Autopilot Enrollment Workflow</h2>
+
+<h3>1. Device Registration and Profile Assignment</h3>
+
+<p>
+The device's hardware hash is collected and imported into Windows
+Autopilot. Once registered, the device is automatically added to
+a dynamic security group in Microsoft Entra ID based on its
+configured membership rule.
+</p>
+
+<p>
+The dynamic security group is targeted by the Autopilot deployment
+profile, Domain Join configuration profile, and applicable Intune
+configuration policies.
+</p>
+
+<h3>2. Windows Out-of-Box Experience (OOBE)</h3>
+
+<p>
+During OOBE, the device establishes an internet connection and
+communicates with the Windows Autopilot deployment service.
+The service identifies the registered device and delivers its
+assigned Autopilot deployment profile.
+</p>
+
+<h3>3. User Authentication and Intune Enrollment</h3>
+
+<p>
+The user authenticates using their Microsoft Entra ID credentials.
+Provided that the appropriate licensing and automatic enrollment
+settings are configured, the device enrolls into Microsoft Intune
+and begins receiving assigned configuration policies.
+</p>
+
+<h3>4. Offline Domain Join Request</h3>
+
+<p>
+The Domain Join configuration profile specifies the on-premises
+domain name, computer naming prefix, and destination Organizational
+Unit (OU). Microsoft Intune generates an Offline Domain Join
+(ODJ) request based on this configuration.
+</p>
+
+<h3>5. Active Directory Computer Object Creation</h3>
+
+<p>
+The Intune Connector for Active Directory, installed on SYNC1,
+retrieves the ODJ request from Intune. The connector operates
+under a Managed Service Account (MSA) with delegated permissions
+to create computer objects within the designated OU.
+</p>
+
+<p>
+The connector communicates with the domain controller, DC1,
+and creates the corresponding computer object in Active Directory.
+</p>
+
+<h3>6. Offline Domain Join Completion</h3>
+
+<p>
+The Intune Connector generates an Offline Domain Join blob and
+returns it to Microsoft Intune. Intune delivers the blob to the
+device, which applies the domain join information and restarts
+to complete the on-premises domain join.
+</p>
+
+<h3>7. Microsoft Entra Hybrid Join</h3>
+
+<p>
+Microsoft Entra Connect Sync synchronizes the on-premises computer
+object to Microsoft Entra ID, provided that the destination OU is
+within the configured synchronization scope.
+</p>
+
+<p>
+The device subsequently completes its registration with Microsoft
+Entra ID, establishing its hybrid-joined identity.
+</p>
+
+<h3>8. User Sign-In and Device Management</h3>
+
+<p>
+The user signs into Windows using their on-premises Active
+Directory credentials. The device requires connectivity to a
+domain controller for initial domain authentication.
+</p>
+
+<p>
+Microsoft Intune continues managing the device through assigned
+applications, configuration profiles, compliance policies,
+and endpoint security policies.
+</p>
+
+
 <h2>Phase 1 - Configuring the Virtual Network Environment</h2>
 
 <p>
-In this lab we are g
+In this lab, we will need to put all of our virtual devices into bridge mode. Bridge mode will allow our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot devices configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server to its computer object can be placed in our domain server.
 </p>
+
+
