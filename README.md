@@ -260,4 +260,8 @@ verified domain in Microsoft Entra ID, allowing users to maintain
 a consistent sign-in identity across on-premises and cloud
 environments.
 </blockquote>
-<To do this in the DC1 server type, run and then go to domain.msc. Then right-click on Active Directory Domains and Trusts and go to Properties and put in the UPN (in this case it's cloudlab9019.onmicrosoft.com)>
+
+<p> To do this in the DC1 server type, run and then go to domain.msc. Then right-click on Active Directory Domains and Trusts and go to Properties and put in the UPN (in this case it's cloudlab9019.onmicrosoft.com)
+</p>
+
+<img width="1520" height="437" alt="users" src="https://github.com/user-attachments/assets/313705d8-f725-496f-a1a5-3516586e0718" />
