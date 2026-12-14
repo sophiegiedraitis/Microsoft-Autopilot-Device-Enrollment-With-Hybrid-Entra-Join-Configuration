@@ -206,3 +206,18 @@ In this lab, we will need to put all of our virtual devices into bridge mode. Br
 
 <img width="628" height="203" alt="Screenshot 2026-12-13 184653" src="https://github.com/user-attachments/assets/4f0cb532-20e9-48a0-b741-3f7bfa3e6b59" />
 
+<h2> Active Directory Infrastructure Configuration</h2>
+
+<p>
+The preferred DNS server on SYNC1 was configured to point
+to the static IP address of DC1, which hosts both Active
+Directory Domain Services (AD DS) and DNS.
+</p>
+
+<p>
+This allows SYNC1 to query internal DNS records, including
+Service Location (SRV) records, to discover the domain
+controller and locate the Active Directory services required
+to join and communicate with the domain.
+</p>
+
