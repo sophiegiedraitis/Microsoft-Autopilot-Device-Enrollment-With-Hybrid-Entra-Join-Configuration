@@ -196,13 +196,13 @@ In this lab, we will need to put all of our virtual devices into bridge mode. Br
 
 <img width="881" height="511" alt="image (11)" src="https://github.com/user-attachments/assets/4396adfb-1aa0-49f9-aa71-1ba4eb845b7f" />
 
-<h2> Confirming Connectivity Between the Vms and Our Host Network</h2>
+<h2> Confirming Connectivity Between the VMs and Our Host Network</h2>
 
-<p> To test the connetivity between our vms and the host device, we first need to allow our vms to be able to ping the host device. This means allowing inbound ipv4 traffic into the host device. To do this, we can go to wf.msc to open up the firewall settings and then allow  </p>
+<p> To test the connectivity between our VMs and the host device, we first need to allow our VMs to be able to ping the host device. This means allowing inbound IPv4 traffic into the host device. To do this, we can go to wf.msc to open up the firewall settings and then allow  </p>
 
 <img width="1188" height="810" alt="Screenshot 2026-12-13 184558" src="https://github.com/user-attachments/assets/b65f8fdc-aa28-4096-b7c5-ad588c9c196c" />
 
-<p>This is our network right now. On each vm, we will them ping the host machines IP address as well as the lenovo desktops IP address to confirm that they can be reached. The host machine and desktop should also be able to ping the vms</p>
+<p>This is our network right now. On each VM, we will then ping the host machine's IP address as well as the Lenovo desktop's IP address to confirm that they can be reached. The host machine and desktop should also be able to ping the vms</p>
 
 <img width="628" height="203" alt="Screenshot 2026-12-13 184653" src="https://github.com/user-attachments/assets/4f0cb532-20e9-48a0-b741-3f7bfa3e6b59" />
 
@@ -221,3 +221,43 @@ controller and locate the Active Directory services required
 to join and communicate with the domain.
 </p>
 
+<h2>Creating the Autopilot Device Organizational Unit</h2>
+
+<p> On the DC1 server, the OU can be created that will be the group that device objects are enrolled into once they are configured and enrolled in Autopilot</p>
+<img width="620" height="373" alt="autopilot_device_group" src="https://github.com/user-attachments/assets/56fc4aea-214d-468b-9fb7-d7541e3eff68" />
+
+<h2>Creating Test User Groups In ADUC</h2>
+
+<p>
+Test user accounts were created in Active Directory Users and
+Computers (ADUC) to simulate employee identities within an
+enterprise environment. These accounts were placed within the
+Employees Organizational Unit (OU) to logically organize and
+manage user objects.
+</p>
+
+<p>
+The purpose of creating these accounts is to validate directory
+synchronization between on-premises Active Directory and Microsoft
+Entra ID using Microsoft Entra Connect Sync.
+</p>
+
+<p>
+Once synchronized, the test users can be assigned the appropriate
+Microsoft Intune licenses and included in the automatic MDM
+enrollment scope to facilitate user-driven Windows Autopilot
+enrollment.
+</p>
+
+<p>
+These accounts will also be used to validate on-premises domain
+authentication following the Microsoft Entra hybrid join process.
+</p>
+
+<blockquote>
+The User Principal Name (UPN) suffix was configured to match a
+verified domain in Microsoft Entra ID, allowing users to maintain
+a consistent sign-in identity across on-premises and cloud
+environments.
+</blockquote>
+<To do this in the DC1 server type, run and then go to domain.msc. Then right-click on Active Directory Domains and Trusts and go to Properties and put in the UPN (in this case it's cloudlab9019.onmicrosoft.com)>
