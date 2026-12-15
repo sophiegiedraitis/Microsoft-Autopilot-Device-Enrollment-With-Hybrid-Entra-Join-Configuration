@@ -289,3 +289,4 @@ compliance policies, security settings, and applications.</p> </p>
 
 <img width="1612" height="877" alt="Screenshot 2026-12-14 210408" src="https://github.com/user-attachments/assets/2c92cd26-06b0-40b3-be78-98b6082ee847" />
 
+<h2>Microsoft Intune For Active Directory Configuration</h2>
