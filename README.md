@@ -226,10 +226,17 @@ to join and communicate with the domain.
 <p> On the DC1 server, the OU can be created that will be the group that device objects are enrolled into once they are configured and enrolled in Autopilot</p>
 <img width="620" height="373" alt="autopilot_device_group" src="https://github.com/user-attachments/assets/56fc4aea-214d-468b-9fb7-d7541e3eff68" />
 
+
+<h2> Configuring Microsoft Entra Connect and Hybrid Identity Configuration</h2>
+
+<p> On the DC1 server we are installing Entra Connect. Entra Connect will allow password synchronization between user accounts in ADUC and Entra. Once Entra is installed, navigate to Hybrid Microsoft Entra Join < SCP amd then log in using your Entra admin account credentials to set up the Service Connection Point</p>
+
+<img width="861" height="558" alt="image (12)" src="https://github.com/user-attachments/assets/69eb630a-0b00-420e-ac91-29506f6d382a" />
+
 <h2>Creating Test User Groups In ADUC</h2>
 
 <p>
-Test user accounts were created in Active Directory Users and
+Once Entra Connect has been installed and configured, user accounts created in ADUC should now sync over to Entra. Test user accounts were created in Active Directory Users and
 Computers (ADUC) to simulate employee identities within an
 enterprise environment. These accounts were placed within the
 Employees Organizational Unit (OU) to logically organize and
@@ -265,10 +272,3 @@ environments.
 </p>
 
 <img width="1520" height="437" alt="users" src="https://github.com/user-attachments/assets/313705d8-f725-496f-a1a5-3516586e0718" />
-
-<h2> Configuring Microsoft Entra Connect and Hybrid Identity Configuration</h2>
-
-<p> On the DC1 server we are installing Entra Connect. Entra Connect will allow password synchronization between user accounts in ADUC and Entra. Once Entra is installed, navigate to Hybrid Microsoft Entra Join < SCP amd then log in using your Entra admin account credentials to set up the Service Connection Point</p>
-
-<img width="861" height="558" alt="image (12)" src="https://github.com/user-attachments/assets/69eb630a-0b00-420e-ac91-29506f6d382a" />
-
