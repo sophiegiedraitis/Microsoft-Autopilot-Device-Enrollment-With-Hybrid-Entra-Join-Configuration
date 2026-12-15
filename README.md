@@ -265,3 +265,10 @@ environments.
 </p>
 
 <img width="1520" height="437" alt="users" src="https://github.com/user-attachments/assets/313705d8-f725-496f-a1a5-3516586e0718" />
+
+<h2> Configuring Microsoft Entra Connect and Hybrid Identity Configuration</h2>
+
+<p> On the DC1 server we are installing Entra Connect. Entra Connect will allow password synchronization between user accounts in ADUC and Entra. Once Entra is installed, navigate to Hybrid Microsoft Entra Join < SCP amd then log in using your Entra admin account credentials to set up the Service Connection Point</p>
+
+<img width="861" height="558" alt="image (12)" src="https://github.com/user-attachments/assets/69eb630a-0b00-420e-ac91-29506f6d382a" />
+
