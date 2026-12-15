@@ -278,3 +278,14 @@ environments.
 <p>To configure the Intune Connector for Active Directory, the administrator must have an assigned Microsoft Intune license and the Intune Administrator role.</p>
 
 <p>For user-driven Windows Autopilot deployment with Microsoft Entra hybrid join, the enrolling user requires Microsoft Entra ID P1 or higher and Microsoft Intune Plan 1 or higher. These licensing requirements can be satisfied through Microsoft 365 Business Premium, Microsoft 365 E3, or Enterprise Mobility + Security (EMS) E3.</p>
+
+<p><p>Automatic MDM enrollment must be enabled in Microsoft
+Entra ID to allow eligible devices to automatically enroll
+in Microsoft Intune during Windows Autopilot provisioning.
+The MDM user scope determines which authenticated users
+are eligible for automatic enrollment, allowing Intune to
+manage devices and deploy configuration profiles,
+compliance policies, security settings, and applications.</p> </p>
+
+<img width="1612" height="877" alt="Screenshot 2026-12-14 210408" src="https://github.com/user-attachments/assets/2c92cd26-06b0-40b3-be78-98b6082ee847" />
+
