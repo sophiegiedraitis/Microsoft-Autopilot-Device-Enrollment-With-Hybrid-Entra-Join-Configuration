@@ -303,6 +303,8 @@ compliance policies, security settings, and applications.</p> </p>
 
 <img width="880" height="642" alt="image (14)" src="https://github.com/user-attachments/assets/0a5a139b-80de-44f2-a62e-de7e83dc64e9" />
 
+<p>We can then go into the Intune portal and then go to Device < Enrollment < Intune Connector for Active Directory and see that the connector has been installed under the Sync1 server.</p>
+
 
 
 
