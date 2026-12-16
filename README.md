@@ -289,4 +289,20 @@ compliance policies, security settings, and applications.</p> </p>
 
 <img width="1612" height="877" alt="Screenshot 2026-12-14 210408" src="https://github.com/user-attachments/assets/2c92cd26-06b0-40b3-be78-98b6082ee847" />
 
-<h2>Microsoft Intune For Active Directory Configuration</h2>
+<h2> Intune Connector For Active Directory Configuration</h2>
+
+<p> We are now going to install Intune Connector on the Sync1 server. Once the device authenticates using the user's Microsoft Entra ID during the OOBE provisioning, the device then enrolls in Intune. Intune then communicates with Intune Connector requesting an offline domain join blob (ODJ) that the device can use to be joined to the domain without manual provisioning. Once you download Intune Connector, click on configure and sign in using a account that has a Intune Administrator role assigned to it as well as a assigned Microsoft Intune license. You will also need to be signed into the Sync1 server under the domain admin account</p>
+
+<img width="867" height="597" alt="image (13)" src="https://github.com/user-attachments/assets/0f1b4483-31ff-4eb5-8f40-2dee231b3c5a" />
+
+< p> Once signed in, select "configure managed service account." The MSA is the account that Intune Connector uses to create computer objects within the domain server</p>
+
+<img width="880" height="642" alt="image (14)" src="https://github.com/user-attachments/assets/a67bab52-6801-4734-8743-e84cc099e408" />
+
+<p>Once the MSA is configured in Intune Connector, if you go back into the domain server you will see the MSA listed under the MSA folder</p>
+
+<img width="880" height="642" alt="image (14)" src="https://github.com/user-attachments/assets/0a5a139b-80de-44f2-a62e-de7e83dc64e9" />
+
+
+
+
