@@ -309,13 +309,13 @@ compliance policies, security settings, and applications.</p> </p>
 
 <h2>Managed Service Account and OU Permission Delegation</h2>
 
-<p>Inorder for the MSA to be able to create computer objects within the designated organizational unit, we need to assign the account read and write permissions to the OU that our device is going to enroll into. To do this, we are going to create a security account in ADUC, add the MSA to the security account through PowerShell, and then add the security account to the OU with the correct permisions. After we run the command you can go ahead and check that MSA is added to the security group </p>
+<p>Inorder for the MSA to be able to create computer objects within the designated organizational unit, we need to assign the account read and write permissions to the OU that our device is going to enroll into. To do this, we are going to create a security account in ADUC, add the MSA to the security account through PowerShell, and then add the security account to the OU with the correct permissions. After we run the command, you can go ahead and check that the MSA is added to the security group. </p>
 
 <img width="1095" height="302" alt="image (19)" src="https://github.com/user-attachments/assets/4ab45083-5e4d-4d38-b9bd-adec894691fe" />
 
 <img width="496" height="471" alt="image (21)" src="https://github.com/user-attachments/assets/1f3539ae-1c77-4062-9bd9-d953658ebe2d" />
 
-<p>When delegating the ability to read and write computer objects to the msa account, go and select special permissions when delegating permssions there should be a option that says to read and write to the computer account.
+<p>When delegating read and write permissions to the MSA account, select Special Permissions; when delegating permissions, there should be an option to read and write to the computer account.
 </p>
 
 <h2>Retrieving the Organizational Unit's Distinguished Name</h2>
@@ -331,8 +331,11 @@ attribute to use in the Intune Connector configuration.
 <h2>Configuring the ODJ Connector Enrollment Wizard</h2>
 
 <p>
-On Sync1, I opened Notepad as an administrator and navigated to the
-following configuration file:
+On Sync1, I opened Notepad as an administrator and navigated to the OU and go to properties and then go to Attribute Editor and copy over where it says distinguishedname.
 </p>
 
+  <img width="445" height="552" alt="image (22)" src="https://github.com/user-attachments/assets/272f746f-437d-45d3-8764-867da7bffc5b" />
+
 <pre><code>C:\Program Files\Microsoft Intune\ODJConnector\ODJConnectorEnrollmentWizard\ODJConnectorEnrollmentWizard.exe.config</code></pre>
+
+
