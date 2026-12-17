@@ -307,5 +307,14 @@ compliance policies, security settings, and applications.</p> </p>
 
 <img width="1475" height="660" alt="image (18)" src="https://github.com/user-attachments/assets/1c3d89ba-dc16-44f9-8958-6c27f622b6c9" />
 
+<h2>Managed Service Account and OU Permission Delegation</h2>
 
+<p>Inorder for the MSA to be able to create computer objects within the designated organizational unit, we need to assign the account read and write permissions to the OU that our device is going to enroll into. To do this, we are going to create a security account in ADUC, add the MSA to the security account through PowerShell, and then add the security account to the OU with the correct permisions. After we run the command you can go ahead and check that MSA is added to the security group </p>
+
+<img width="1095" height="302" alt="image (19)" src="https://github.com/user-attachments/assets/4ab45083-5e4d-4d38-b9bd-adec894691fe" />
+
+<img width="496" height="471" alt="image (21)" src="https://github.com/user-attachments/assets/1f3539ae-1c77-4062-9bd9-d953658ebe2d" />
+
+<p>When delegating the ability to read and write computer objects to the msa account, go and select special permissions when delegating permssions there should be a option that says to read and write to the computer account.
+</p>
 
