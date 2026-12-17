@@ -318,3 +318,21 @@ compliance policies, security settings, and applications.</p> </p>
 <p>When delegating the ability to read and write computer objects to the msa account, go and select special permissions when delegating permssions there should be a option that says to read and write to the computer account.
 </p>
 
+<h2>Retrieving the Organizational Unit's Distinguished Name</h2>
+
+<p>
+On DC1, I enabled Advanced Features within Active Directory Users and
+Computers (ADUC) and navigated to the Attribute Editor tab within the
+properties of the Autopilot Devices OU. I copied the distinguishedName
+attribute to use in the Intune Connector configuration.
+</p>
+
+
+<h2>Configuring the ODJ Connector Enrollment Wizard</h2>
+
+<p>
+On Sync1, I opened Notepad as an administrator and navigated to the
+following configuration file:
+</p>
+
+<pre><code>C:\Program Files\Microsoft Intune\ODJConnector\ODJConnectorEnrollmentWizard\ODJConnectorEnrollmentWizard.exe.config</code></pre>
