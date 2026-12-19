@@ -338,4 +338,70 @@ On Sync1, I opened Notepad as an administrator and navigated to the OU and go to
 
 <pre><code>C:\Program Files\Microsoft Intune\ODJConnector\ODJConnectorEnrollmentWizard\ODJConnectorEnrollmentWizard.exe.config</code></pre>
 
+<p>
+Offline Domain Join (ODJ) is a Windows feature that allows a
+device to join an on-premises Active Directory domain without
+requiring direct communication with a domain controller when
+the domain join information is applied.
+</p>
+
+<p>
+During Windows Autopilot Hybrid Microsoft Entra Join, the
+Intune Connector for Active Directory retrieves an Offline
+Domain Join request from Microsoft Intune. The connector uses
+its Managed Service Account (MSA) to create a computer object
+within Active Directory and generate an Offline Domain Join
+blob, which is returned to Intune and delivered to the device.
+</p>
+
+<h3>Specifying the Organizational Unit (OU)</h3>
+
+<p>
+Since a dedicated Organizational Unit named Autopilot Devices
+was created for Autopilot-enrolled devices, the ODJ Connector
+Enrollment Wizard configuration file was modified on Sync1
+to specify the distinguished name of the destination OU.
+</p>
+
+<p>
+The following configuration file was opened using Notepad
+with administrative privileges.
+</p>
+
+<pre><code>C:\Program Files\Microsoft Intune\ODJConnector\ODJConnectorEnrollmentWizard\ODJConnectorEnrollmentWizard.exe.config</code></pre>
+
+<p>
+Within the appSettings section, the
+OrganizationalUnitsUsedForOfflineDomainJoin key was updated
+to include the distinguished name of the Autopilot Devices OU.
+</p>
+
+<pre><code>&lt;add key="OrganizationalUnitsUsedForOfflineDomainJoin"
+value="OU=Autopilot Devices,DC=sgiedraitis,DC=lab" /&gt;</code></pre>
+
+<p>
+The distinguished name specified in this configuration file
+must match the Organizational Unit configured within the
+Microsoft Intune Domain Join configuration profile.
+</p>
+
+<p>
+After saving the configuration file, the Intune Connector
+Enrollment Wizard was reopened and Configure Managed Service
+Account was selected to configure the necessary permissions
+for the MSA to create computer objects within the designated OU.
+</p>
+
+<p>
+This configuration allows the connector to provision computer
+accounts within the designated Organizational Unit during
+Windows Autopilot Hybrid Microsoft Entra Join.
+</p>
+
+<img width="1407" height="645" alt="OU" src="https://github.com/user-attachments/assets/8874ab09-c091-4afb-9b51-b41643c0a1ac" />
+
+
+<h2>Windows Autopilot Device Registration</h2>
+
+
 
