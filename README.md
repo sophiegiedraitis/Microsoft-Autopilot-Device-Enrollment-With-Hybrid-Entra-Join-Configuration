@@ -403,5 +403,23 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <h2>Windows Autopilot Device Registration</h2>
 
+<p> We are now going to configure our dynamic group to which we will upload our Lenovo laptop. We are creating a dynamic membership type since devices can be automatically uploaded to the group because we want the device to automatically become a member of the groups we assign it to regardless of the user that is signing in.</p>
 
+
+<img width="1886" height="670" alt="Dynamic_Membership_Group" src="https://github.com/user-attachments/assets/a18da25d-cb45-4870-b682-08bda0e06546" />
+
+<p>This dynamic membership rule instructs Microsoft Entra ID to automatically add any device containing a Zero Touch Deployment Identifier (ZTDId) to the security group, indicating that the device has been registered with Windows Autopilot. </p>
+
+<h3>Creating the Domain Join Profile</h3>
+<p>We are now going to proceed in creating the domain join profile. The Domain Join configuration profile specifies which on-premises Active Directory domain the device should join, which Organizational Unit (OU) its computer object should be created in, and how the computer should be named.</p>
+
+<img width="897" height="460" alt="domain_join_profile" src="https://github.com/user-attachments/assets/64a99862-7bbf-489e-ab8a-c3f29e705fe0" />
+
+<p>Once that group is created, we assign the dynamic group as a member of the domain profile so that the Lenovo device, when enrolled into the dynamic group, will receive the configurations of the domain join profile.</p>
+
+<h3>Creating the Autopilot Deployment Profile</h3>
+
+<p>The Autopilot deployment profile specifies how a device should be configured during the Windows Out-of-Box Experience (OOBE), how it should join your organization's environment, and what setup steps the user should experience. Essentially, it tells Windows how to behave when the device is powered on for the first time or after a reset.</p>
+
+<img width="775" height="785" alt="autopilot_profile" src="https://github.com/user-attachments/assets/173a09fc-dddf-4f29-9401-c4ae279d4094" />
 
