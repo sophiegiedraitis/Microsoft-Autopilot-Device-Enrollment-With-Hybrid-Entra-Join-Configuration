@@ -419,7 +419,8 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <h3>Creating the Autopilot Deployment Profile</h3>
 
-<p>The Autopilot deployment profile specifies how a device should be configured during the Windows Out-of-Box Experience (OOBE), how it should join your organization's environment, and what setup steps the user should experience. Essentially, it tells Windows how to behave when the device is powered on for the first time or after a reset.</p>
+<p>The Autopilot deployment profile specifies how a device should be configured during the Windows Out-of-Box Experience (OOBE), how it should join your organization's environment, and what setup steps the user should experience. Essentially, it tells Windows how to behave when the device is powered on for the first time or after a reset. Similar to the domain join profile, we are assigning the dynamic group (Autopilot-Devices) to the Autopilot profile membership group </p>
 
 <img width="775" height="785" alt="autopilot_profile" src="https://github.com/user-attachments/assets/173a09fc-dddf-4f29-9401-c4ae279d4094" />
 
+<h3>Uploadi</h3>
