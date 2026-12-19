@@ -423,4 +423,4 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <img width="775" height="785" alt="autopilot_profile" src="https://github.com/user-attachments/assets/173a09fc-dddf-4f29-9401-c4ae279d4094" />
 
-<h3>Uploadi</h3>
+<h3>Uploading the Hardware Hash To Intune</h3>
