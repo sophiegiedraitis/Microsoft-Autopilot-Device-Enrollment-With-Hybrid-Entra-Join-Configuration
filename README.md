@@ -408,14 +408,16 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <img width="1886" height="670" alt="Dynamic_Membership_Group" src="https://github.com/user-attachments/assets/a18da25d-cb45-4870-b682-08bda0e06546" />
 
+<h3>Creating the Dynamic Group</h3>
+
 <p>This dynamic membership rule instructs Microsoft Entra ID to automatically add any device containing a Zero Touch Deployment Identifier (ZTDId) to the security group, indicating that the device has been registered with Windows Autopilot. </p>
 
 <h3>Creating the Domain Join Profile</h3>
-<p>We are now going to proceed in creating the domain join profile. The Domain Join configuration profile specifies which on-premises Active Directory domain the device should join, which Organizational Unit (OU) its computer object should be created in, and how the computer should be named.</p>
+<p>We are now going to proceed with creating the domain join profile. The Domain Join configuration profile specifies which on-premises Active Directory domain the device should join, which Organizational Unit (OU) its computer object should be created in, and how the computer should be named.</p>
 
 <img width="897" height="460" alt="domain_join_profile" src="https://github.com/user-attachments/assets/64a99862-7bbf-489e-ab8a-c3f29e705fe0" />
 
-<p>Once that group is created, we assign the dynamic group as a member of the domain profile so that the Lenovo device, when enrolled into the dynamic group, will receive the configurations of the domain join profile.</p>
+<p>Once that group is created, we assign the dynamic group as a member of the domain profile so that the Lenovo device, when enrolled in the dynamic group, will receive the configurations of the domain join profile.</p>
 
 <h3>Creating the Autopilot Deployment Profile</h3>
 
@@ -424,3 +426,119 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 <img width="775" height="785" alt="autopilot_profile" src="https://github.com/user-attachments/assets/173a09fc-dddf-4f29-9401-c4ae279d4094" />
 
 <h3>Uploading the Hardware Hash To Intune</h3>
+
+<p>Now we are going to go ahead and upload the Lenovo desktop's hardware hash into Intune. Once it enrolls in Intune, the device will then be assigned to the dynamic group. Then, once the user authenticates to the laptop using their Entra ID, it will be assigned to its domain join group and Autopilot group. On the desktop, we opened PowerShell as admin and entered the following command. The command creates a folder called HWID under the C drive and then creates a file called AutopilotHWID.csv, which we will then upload to Intune under Devices < Enrollment < Windows Autopilot Devices </p>
+
+<img width="985" height="542" alt="image (23)" src="https://github.com/user-attachments/assets/f8cc28ff-a59a-470d-b135-e0d88bcd9d69" />
+<img width="1881" height="505" alt="autopilot enrollment" src="https://github.com/user-attachments/assets/ad32d6ea-63c6-47ce-a11d-1b72ae10d2ee" />
+<p>Once the device has been enrolled, it should say assigned under its profile status.</p>
+
+<img width="1593" height="753" alt="Screenshot 2026-12-26 132448" src="https://github.com/user-attachments/assets/b52424aa-7430-4004-8c51-e1c672e57453" />
+<p><Also confirm within the dynamic group that you can now see the desktop as a group member</p>
+
+<h3>Configuring the Enrollment Status Page</h3>  
+
+<p>We will now configure the ESP (enrollment status page). When the user authenticates to Entra, the device will go into its OOBE (out-of-box experience) as it goes through the process of enrolling itself into Intune and receiving its configuration groups for its computer object to then be created in ADUC. Below is the configuration settings that we have set for our OOBE.</p>
+
+<img width="996" height="723" alt="ESP" src="https://github.com/user-attachments/assets/4520ac5d-3c27-4acb-9911-1a9cbaf66834" />
+
+<h3>Windows Autopilot Deployment and OOBE Configuration</h3>
+
+<h4>Resetting the Physical Lenovo Desktop</h4>
+
+<p>After verifying that the Lenovo desktop was registered with Windows Autopilot and had received its assigned deployment profile, I reset the device to initiate the Windows Out-of-Box Experience (OOBE).
+
+1. Navigate to Settings → System → Recovery.
+2. Select Reset PC.
+3. Select Remove everything to perform a clean reset of the lab device.
+4. Select the preferred Windows reinstallation method.
+5. Confirm the reset and allow Windows to reinstall.
+6. Wait for the device to boot into OOBE.
+Purpose: Return the device to its initial setup state while retaining its cloud-based Windows Autopilot registration.</p>
+
+<h4>Establishing Wireless Network Connectivity During OOBE </h4>
+
+<p>Once the device entered OOBE, I established network connectivity to allow communication with Microsoft cloud services and the on-premises domain controller.
+1. Select the appropriate country or region.
+2. Select the keyboard layout.
+3. Connect to the wireless network.
+4. Enter the wireless network credentials.
+Both DC1 and SYNC1 were configured using VMware's bridged networking mode, allowing the physical Lenovo desktop and virtual servers to communicate over the same local network.</p>
+
+<h4>Identifying the Active Network Adapter Using PowerShell</h4>
+<p>During OOBE, I opened Command Prompt using the following keyboard shortcut.
+
+Shift + F10
+
+I then launched PowerShell.Through the command line, I type powershell and then the following command to get the network adapters. Since the name of the adapter is "Wi-fi", that is the name of the Interface Alias we are going to use in our second command seen below. </p>
+
+<p>Get-NetAdapter</p>
+
+<p>Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses "10.0.0.200"</p>
+
+<p> By default, the Lenovo desktop received its network configuration through DHCP. To enable internal Active Directory name resolution, I manually configured the wireless adapter to use DC1 as its DNS server. Once the command was run I then ran the command ipconfig/all to see the network configuration and confirm that the device's DNS server is now the IP address of DC1. </p>
+
+<p>ipconfig /all</p>
+
+<h4>Verifying Internal and External DNS Resolution</h4>
+<p></p>Before proceeding with authentication, I verified connectivity and DNS resolution for both internal and external resources.</p>
+
+<p>ping 10.0.0.200     Command to confirm communication with the DC1 server </p>
+
+<p>nslookup sgiedraitis.lab   Command to confirm DNS resolution with the AD domain server</p>
+
+<p>nslookup google.com</p> Command to confirm successful external DNS resolution</p>
+
+<p>Test-NetConnection login.microsoftonline.com -Port 443  Command to confirm Microsoft cloud connectivity. The connectivity is successful if the result says True.</p>
+
+<p> After completing network validation, I exited PowerShell and Command Prompt to resume OOBE with the command "exit".</p>
+
+<h4>Authenticating Using Microsoft Entra Credentials</h4>
+
+<p> Once network connectivity was established and the Autopilot deployment profile was retrieved, Windows presented the organization's sign-in experience.
+1. Enter the synchronized user's Microsoft Entra ID User Principal Name (UPN).
+2. Enter the associated password.
+3. Complete multifactor authentication if prompted.
+4. Allow Windows to initiate automatic Intune enrollment.
+The user account had previously been created in on-premises Active Directory and synchronized to Microsoft Entra ID through Microsoft Entra Connect Sync.
+
+The account was also assigned the appropriate licensing and included within the configured MDM user scope.</p>
+
+<h4> Monitoring the Offline Domain Join Process</h4>
+
+<p>Following authentication and initial Intune enrollment, the device received the assigned Domain Join configuration profile.
+
+The Offline Domain Join (ODJ) process was initiated through the Intune Connector for Active Directory installed on SYNC1.</p>
+<img width="451" height="556" alt="Screenshot 2026-12-26 144302" src="https://github.com/user-attachments/assets/99bf0828-d6e5-4d7e-8116-dc184827b2a3" />
+
+<h4>Verify Computer Object Creation On DC1</h4>
+
+<p> On DC1, I opened Active Directory Users and Computers through the Run command of dsa.msc. I then went into the Computer Objects Group that I initially set up for devices to be enrolled through Intune and confirmed that the Lenovo Desktop device showed up there.</p>
+
+<img width="1432" height="658" alt="autopilot3" src="https://github.com/user-attachments/assets/a266f9e0-1904-4e90-b7c1-6684e5e9092c" />
+
+<h4> Monitor the Intune Connector on SYNC1</h4>
+
+<p> On SYNC1, open Event Viewer. This can be accessed through the Run command of eventvwr.msc. Then you can go ahead and navigate to Navigate to:
+
+Applications and Services Logs → Microsoft → Intune → ODJConnectorService
+
+Then go ahead and review the available Admin and Operational logs for:
+- Offline Domain Join requests
+- Computer account creation
+- ODJ blob generation
+- Connector communication errors
+- Active Directory permission errors
+
+- The connector's Managed Service Account (MSA) uses its delegated permissions to create the computer object within the designated OU.
+
+Once the ODJ blob is returned to Intune, the Lenovo desktop downloads and applies it locally before restarting.</p>
+ </p>
+
+<h4> Monitoring Device Enrollment</h4>
+
+<p> During provisioning, I monitored the device's enrollment progress and its registration within the Microsoft Intune and Microsoft Entra admin centers.</p>
+
+<p> When displayed, the Enrollment Status Page (ESP) provides visibility into three stages of provisioning.</p>
+
+<img width="698" height="145" alt="Screenshot 2026-12-26 145553" src="https://github.com/user-attachments/assets/2cb6af5b-224a-4061-8634-f967bea1ded1" />
