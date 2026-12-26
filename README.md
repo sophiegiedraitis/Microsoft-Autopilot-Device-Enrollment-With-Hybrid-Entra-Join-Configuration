@@ -1,5 +1,8 @@
 <h1>Windows Autopilot Deployment with Microsoft Entra Hybrid Join and Intune<h1></h1>
 
+<img width="756" height="313" alt="2" src="https://github.com/user-attachments/assets/7cbad2c1-5809-4c7d-9aa3-66b5f491d17e" />
+
+
 <h2>Project Overview</h2>
 
 <p></p>In this lab, we configure a hybrid identity environment by integrating on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync.We then configure Windows Autopilot and Microsoft Intune to automate device provisioning, enrollment, and domain joining through the Windows Out-of-Box Experience (OOBE). This includes configuring the Intune Connector for Active Directory, delegating organizational unit (OU) permissions, and deploying Autopilot and Domain Join configuration profiles.<p>
