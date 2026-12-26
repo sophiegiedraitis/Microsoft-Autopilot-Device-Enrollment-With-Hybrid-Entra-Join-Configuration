@@ -566,6 +566,9 @@ Verify the device's join type and registration status.
 Local device validation
 After completing provisioning and signing in, run the following command to verify the device's join state.</p>
 
+<img width="1126" height="820" alt="image" src="https://github.com/user-attachments/assets/22d21d0f-002e-4b78-8453-a53aeda4a4b9" />
+
+
 <p> dsregcmd /status 
 
 +------------------------------------------------+
