@@ -5,19 +5,19 @@
 
 <h2>Project Overview</h2>
 
-<p></p>In this lab, we configured a hybrid identity environment by integrating on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync. We then configured Windows Autopilot and Microsoft Intune to automate device provisioning, enrollment, and domain joining through the Windows Out-of-Box Experience (OOBE). This includes configuring the Intune Connector for Active Directory, delegating organizational unit (OU) permissions, and deploying Autopilot and Domain Join configuration profiles.<p>
+<p>In this lab, we are going to configure a hybrid identity environment by integrating on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync. We will then configure Windows Autopilot and Microsoft Intune to automate device provisioning, enrollment, and domain joining through the Windows Out-of-Box Experience (OOBE). This includes configuring the Intune Connector for Active Directory, delegating organizational unit (OU) permissions, and deploying Autopilot and Domain Join configuration profiles.<p>
 
 <h2>Lab Objectives</h2>
 
 <ul>
-  <li>Configured a hybrid identity environment.</li>
-  <li>Synchronized on-premises identities with Microsoft Entra ID.</li>
-  <li>Configured the Intune Connector for Active Directory.</li>
-  <li>Configured managed service account permissions and OU delegation.</li>
-  <li>Registered devices with Windows Autopilot.</li>
-  <li>Configured automatic MDM enrollment.</li>
-  <li>Deployed a user-driven Microsoft Entra hybrid join profile.</li>
-  <li>Troubleshooted and validated device enrollment.</li>
+  <li>Configure a hybrid identity environment.</li>
+  <li>Synchronize on-premises identities with Microsoft Entra ID.</li>
+  <li>Configure the Intune Connector for Active Directory.</li>
+  <li>Configure managed service account permissions and OU delegation.</li>
+  <li>Registere devices with Windows Autopilot.</li>
+  <li>Configure automatic MDM enrollment.</li>
+  <li>Deploy a user-driven Microsoft Entra hybrid join profile.</li>
+  <li>Troubleshoot and validate device enrollment.</li>
 </ul>
 
 <h2>Technologies and Tools Used</h2>
@@ -76,7 +76,7 @@
   <li>On-premises Active Directory environment</li>
   <li>Two Windows 11 servers: one domain server (DC1) to host Entra Connect and another server (Sync1) to host the Intune Connector. The Sync1 server is domain-joined to DC1.
   <li>Internet and domain controller connectivity</li>
-  <1i> A physical device to enroll into Autopilot (in this lab I am using a Lenovo Desktop)
+  <1i> A physical device to enroll in Autopilot (in this lab I am used a Lenovo Desktop)
 </ul>
 
 
@@ -111,7 +111,7 @@ assigned Autopilot deployment profile.
 <p>
 The user authenticates using their Microsoft Entra ID credentials.
 Provided that the appropriate licensing and automatic enrollment
-settings are configured, the device enrolls into Microsoft Intune
+settings are configured, the device enrolls in Microsoft Intune
 and begins receiving assigned configuration policies.
 </p>
 
@@ -178,24 +178,24 @@ and endpoint security policies.
 <h2>Phase 1 - Configuring the Virtual Network Environment</h2>
 
 <p>
-In this lab, we will need to put all of our virtual devices into bridge mode. Bridge mode will allow our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot device configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server to its computer object can be placed in our domain server.
+In this lab, we are going to configure our virtual devices in bridge mode. Bridge mode allows our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device received our Autopilot device configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server so that its computer object can be placed in our domain server.
 </p>
 
 <h2> Configuring Our VMs for Bridge Mode</h2>
 
-<p> Within VMware Workstation Pro, go to Edit> Virtual Network Editor  and configure the default virtual switch that is used for bridge mode (vMnet0) to be connected to our host machines Wifi Adapter. Then within VMware Workstation Player, go into the settings for the VM and configure a custom network configuration setting to use VMnet0</p>
+<p> Within VMware Workstation Pro, go to Edit> Virtual Network Editor  and configure the default virtual switch that is used for bridge mode (VMnet0) to be connected to our host machines' Wi-Fi adapter. Then within VMware Workstation Player, go into the settings for the VM and configure a custom network configuration setting to use VMnet0</p>
 
 <img width="612" height="545" alt="Screenshot 2026-12-13 181137" src="https://github.com/user-attachments/assets/c18d0719-c4c2-4cb4-ba13-83caaf961614" />
 <img width="778" height="695" alt="Screenshot 2026-12-13 181716" src="https://github.com/user-attachments/assets/fc219e83-fed1-4d36-9eff-8807d3b2fa47" />
 
-<p> Wer are now going to install the Vmware Bridge Protocol on our host machine. This will allow the virtual switch VMnet0 to bridge a virtual machine’s network adapter directly to a physical NIC, allowing the VM to obtain an IP on the same LAN as the host. On the host machine, go to ncpa.cpl and click on install and follow the instructions. </p>
+<p> We are now going to install the VMware Bridge Protocol on our host machine. This will allow the virtual switch VMnet0 to bridge a virtual machine’s network adapter directly to a physical NIC, allowing the VM to obtain an IP on the same LAN as the host. On the host machine, go to ncpa.cpl and click Install, then follow the instructions. </p>
 
 <img width="406" height="475" alt="Screenshot 2026-12-13 182154" src="https://github.com/user-attachments/assets/ea524769-75ff-4651-837d-247cb3ffaf7a" />
 
 
-<h2> Modifying the Networks DHCP Scope So We Can Assign a Static IP Address</h2>
+<h2> Modifying the Network's DHCP Scope So We Can Assign a Static IP Address</h2>
 
-<p>In this lab, we are going to assign the DC1 domain server a static IP address now that it's configured under bridge mode. In the web browser, we navigated to the default gateway through its IP address (https://10.0.0.1) and logged in. Then under the Gateway tab, go to the local IP network section and note the DHCP scope. The DHCP scope was changed to end in 10.x.x.199. We can then assign the DC1 server to be 10.0.0.200 and the Sync1 server 10.0.0.201. This is to ensure that the servers don't end up having the IP address of another device whose IP address was assigned by the DHCP server.</p>
+<p>In this lab, we are going to assign the DC1 domain server a static IP address now that it's configured under bridge mode. In the web browser, we navigated to the default gateway through its IP address (https://10.0.0.1) and logged in. Then, under the Gateway tab, go to the local IP network section and note the DHCP scope. The DHCP scope was changed to end in 10.x.x.199. We can then assign the DC1 server to be 10.0.0.200 and the Sync1 server 10.0.0.201. This is to ensure that the servers don't end up having the IP address of another device whose IP address was assigned by the DHCP server.</p>
 
 <img width="881" height="511" alt="image (11)" src="https://github.com/user-attachments/assets/4396adfb-1aa0-49f9-aa71-1ba4eb845b7f" />
 
