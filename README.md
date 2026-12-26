@@ -76,7 +76,7 @@
   <li>On-premises Active Directory environment</li>
   <li>Two Windows 11 servers: one domain server (DC1) to host Entra Connect and another server (Sync1) to host the Intune Connector. The Sync1 server is domain-joined to DC1.
   <li>Internet and domain controller connectivity</li>
-  <1i> A physical device to enroll in Autopilot (in this lab I am used a Lenovo Desktop)
+  <li>A physical device to enroll in Autopilot (in this lab I am using a Lenovo Desktop)</li>
 </ul>
 
 
@@ -178,7 +178,7 @@ and endpoint security policies.
 <h2>Phase 1 - Configuring the Virtual Network Environment</h2>
 
 <p>
-In this lab, we are going to configure our virtual devices in bridge mode. Bridge mode allows our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device received our Autopilot device configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server so that its computer object can be placed in our domain server.
+In this lab, we are going to configure our virtual devices in bridge mode. Bridge mode allows our virtual devices to communicate with the desktop we are enrolling into our Autopilot configuration and Intune. Once our device receives our Autopilot device configurations, it needs to be able to communicate with the Intune Connector and Entra Connect services hosted on the server so that its computer object can be placed in our domain server.
 </p>
 
 <h2> Configuring Our VMs for Bridge Mode</h2>
@@ -195,13 +195,13 @@ In this lab, we are going to configure our virtual devices in bridge mode. Bridg
 
 <h2> Modifying the Network's DHCP Scope So We Can Assign a Static IP Address</h2>
 
-<p>In this lab, we are going to assign the DC1 domain server a static IP address now that it's configured under bridge mode. In the web browser, we navigated to the default gateway through its IP address (https://10.0.0.1) and logged in. Then, under the Gateway tab, go to the local IP network section and note the DHCP scope. The DHCP scope was changed to end in 10.x.x.199. We can then assign the DC1 server to be 10.0.0.200 and the Sync1 server 10.0.0.201. This is to ensure that the servers don't end up having the IP address of another device whose IP address was assigned by the DHCP server.</p>
+<p>In this lab, we are going to assign the DC1 domain server a static IP address now that it's configured under bridge mode. In the web browser, we navigate to the default gateway through its IP address (https://10.0.0.1) and log in. Then, under the Gateway tab, go to the local IP network section and note the DHCP scope. The DHCP scope was changed to end in 10.x.x.199. We can then assign the DC1 server to be 10.0.0.200 and the Sync1 server 10.0.0.201. This is to ensure that the servers don't end up having the IP address of another device whose IP address was assigned by the DHCP server.</p>
 
 <img width="881" height="511" alt="image (11)" src="https://github.com/user-attachments/assets/4396adfb-1aa0-49f9-aa71-1ba4eb845b7f" />
 
 <h2> Confirming Connectivity Between the VMs and Our Host Network</h2>
 
-<p> To test the connectivity between our VMs and the host device, we first need to allow our VMs to be able to ping the host device. This means allowing inbound IPv4 traffic into the host device. To do this, we can go to wf.msc to open up the firewall settings and then allow  </p>
+<p> To test the connectivity between our VMs and the host device, we first need to allow our VMs to be able to ping the host device. This means allowing inbound IPv4 traffic into the host device. To do this, we can go to wf.msc to open up the firewall settings and then click Allow.  </p>
 
 <img width="1188" height="810" alt="Screenshot 2026-12-13 184558" src="https://github.com/user-attachments/assets/b65f8fdc-aa28-4096-b7c5-ad588c9c196c" />
 
@@ -226,20 +226,20 @@ to join and communicate with the domain.
 
 <h2>Creating the Autopilot Device Organizational Unit</h2>
 
-<p> On the DC1 server, the OU can be created that will be the group that device objects are enrolled into once they are configured and enrolled in Autopilot</p>
+<p> On the DC1 server, the OU can be created that will be the group that device objects are enrolled in once they are configured and enrolled in Autopilot</p>
 <img width="620" height="373" alt="autopilot_device_group" src="https://github.com/user-attachments/assets/56fc4aea-214d-468b-9fb7-d7541e3eff68" />
 
 
 <h2> Configuring Microsoft Entra Connect and Hybrid Identity Configuration</h2>
 
-<p> On the DC1 server we are installing Entra Connect. Entra Connect will allow password synchronization between user accounts in ADUC and Entra. Once Entra is installed, navigate to Hybrid Microsoft Entra Join < SCP amd then log in using your Entra admin account credentials to set up the Service Connection Point</p>
+<p> On the DC1 server, we are installing Entra Connect. Entra Connect will allow password synchronization between user accounts in ADUC and Entra. Once Entra is installed, navigate to Hybrid Microsoft Entra Join < SCP and then log in using your Entra admin account credentials to set up the Service Connection Point</p>
 
 <img width="861" height="558" alt="image (12)" src="https://github.com/user-attachments/assets/69eb630a-0b00-420e-ac91-29506f6d382a" />
 
 <h2>Creating Test User Groups In ADUC</h2>
 
 <p>
-Once Entra Connect has been installed and configured, user accounts created in ADUC should now sync over to Entra. Test user accounts were created in Active Directory Users and
+Once Entra Connect has been installed and configured, the user accounts created in ADUC should now sync over to Entra. Test user accounts were created in Active Directory Users and
 Computers (ADUC) to simulate employee identities within an
 enterprise environment. These accounts were placed within the
 Employees Organizational Unit (OU) to logically organize and
@@ -265,7 +265,7 @@ authentication following the Microsoft Entra hybrid join process.
 </p>
 
 <blockquote>
-The User Principal Name (UPN) suffix was configured to match a
+The User Principal Name (UPN) suffix was configured to match our
 verified domain in Microsoft Entra ID, allowing users to maintain
 a consistent sign-in identity across on-premises and cloud
 environments.
@@ -294,7 +294,7 @@ compliance policies, security settings, and applications.</p> </p>
 
 <h2> Intune Connector For Active Directory Configuration</h2>
 
-<p> We are now going to install Intune Connector on the Sync1 server. Once the device authenticates using the user's Microsoft Entra ID during the OOBE provisioning, the device then enrolls in Intune. Intune then communicates with Intune Connector requesting an offline domain join blob (ODJ) that the device can use to be joined to the domain without manual provisioning. Once you download Intune Connector, click on configure and sign in using a account that has a Intune Administrator role assigned to it as well as a assigned Microsoft Intune license. You will also need to be signed into the Sync1 server under the domain admin account</p>
+<p> We are now going to install Intune Connector on the Sync1 server. Once the device authenticates using the user's Microsoft Entra ID during the OOBE provisioning, the device then enrolls in Intune. Intune then communicates with Intune Connector requesting an offline domain join blob (ODJ) that the device can use to be joined to the domain without manual provisioning. Once you download Intune Connector, click on configure and sign in using an account that has an Intune Administrator role assigned to it as well as an assigned Microsoft Intune license. You will also need to be signed into the Sync1 server under the domain admin account.</p>
 
 <img width="867" height="597" alt="image (13)" src="https://github.com/user-attachments/assets/0f1b4483-31ff-4eb5-8f40-2dee231b3c5a" />
 
@@ -302,7 +302,7 @@ compliance policies, security settings, and applications.</p> </p>
 
 <img width="880" height="642" alt="image (14)" src="https://github.com/user-attachments/assets/a67bab52-6801-4734-8743-e84cc099e408" />
 
-<p>Once the MSA is configured in Intune Connector, if you go back into the domain server you will see the MSA listed under the MSA folder</p>
+<p>Once the MSA is configured in Intune Connector, if you go back into the domain server, you will see the MSA listed under the MSA folder</p>
 
 <img width="880" height="642" alt="image (14)" src="https://github.com/user-attachments/assets/0a5a139b-80de-44f2-a62e-de7e83dc64e9" />
 
@@ -334,7 +334,7 @@ attribute to use in the Intune Connector configuration.
 <h2>Configuring the ODJ Connector Enrollment Wizard</h2>
 
 <p>
-On Sync1, I opened Notepad as an administrator and navigated to the OU and go to properties and then go to Attribute Editor and copy over where it says distinguishedname.
+On Sync1, I opened Notepad as an administrator, navigated to the OU, went to properties, then went to Attribute Editor and copied over where it says distinguishedname.
 </p>
 
   <img width="445" height="552" alt="image (22)" src="https://github.com/user-attachments/assets/272f746f-437d-45d3-8764-867da7bffc5b" />
@@ -420,17 +420,17 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <img width="897" height="460" alt="domain_join_profile" src="https://github.com/user-attachments/assets/64a99862-7bbf-489e-ab8a-c3f29e705fe0" />
 
-<p>Once that group is created, we assign the dynamic group as a member of the domain profile so that the Lenovo device, when enrolled in the dynamic group, will receive the configurations of the domain join profile.</p>
+<p>Once that group is created, we then assign the dynamic group as a member of the domain profile so that the Lenovo device, when enrolled in the dynamic group, will receive the configurations of the domain join profile.</p>
 
 <h3>Creating the Autopilot Deployment Profile</h3>
 
-<p>The Autopilot deployment profile specifies how a device should be configured during the Windows Out-of-Box Experience (OOBE), how it should join your organization's environment, and what setup steps the user should experience. Essentially, it tells Windows how to behave when the device is powered on for the first time or after a reset. Similar to the domain join profile, we are assigning the dynamic group (Autopilot-Devices) to the Autopilot profile membership group </p>
+<p>The Autopilot deployment profile specifies how a device should be configured during the Windows Out-of-Box Experience (OOBE), how it should join your organization's environment, and what setup steps the user should experience. Essentially, it tells Windows how to behave when the device is powered on for the first time or after a reset. Similar to the domain join profile, we are assigning the dynamic group (Autopilot-Devices) to the Autopilot profile membership group. </p>
 
 <img width="775" height="785" alt="autopilot_profile" src="https://github.com/user-attachments/assets/173a09fc-dddf-4f29-9401-c4ae279d4094" />
 
 <h3>Uploading the Hardware Hash To Intune</h3>
 
-<p>Now we are going to go ahead and upload the Lenovo desktop's hardware hash into Intune. Once it enrolls in Intune, the device will then be assigned to the dynamic group. Then, once the user authenticates to the laptop using their Entra ID, it will be assigned to its domain join group and Autopilot group. On the desktop, we opened PowerShell as admin and entered the following command. The command creates a folder called HWID under the C drive and then creates a file called AutopilotHWID.csv, which we will then upload to Intune under Devices < Enrollment < Windows Autopilot Devices </p>
+<p>Now we'll upload the Lenovo desktop's hardware hash to Intune. Once it enrolls in Intune, the device will then be assigned to the dynamic group. Then, once the user authenticates to the laptop using their Entra ID, it will be assigned to its domain join group and Autopilot group. On the desktop, we opened PowerShell as admin and entered the following command. The command creates a folder called HWID under the C drive and then creates a file called AutopilotHWID.csv, which we will then upload to Intune under Devices < Enrollment < Windows Autopilot Devices </p>
 
 <img width="985" height="542" alt="image (23)" src="https://github.com/user-attachments/assets/f8cc28ff-a59a-470d-b135-e0d88bcd9d69" />
 <img width="1881" height="505" alt="autopilot enrollment" src="https://github.com/user-attachments/assets/ad32d6ea-63c6-47ce-a11d-1b72ae10d2ee" />
@@ -441,7 +441,7 @@ Windows Autopilot Hybrid Microsoft Entra Join.
 
 <h3>Configuring the Enrollment Status Page</h3>  
 
-<p>We will now configure the ESP (enrollment status page). When the user authenticates to Entra, the device will go into its OOBE (out-of-box experience) as it goes through the process of enrolling itself into Intune and receiving its configuration groups for its computer object to then be created in ADUC. Below is the configuration settings that we have set for our OOBE.</p>
+<p>We will now configure the ESP (enrollment status page). When the user authenticates to Entra, the device will go into its OOBE (out-of-box experience) as it goes through the process of enrolling itself into Intune and receiving its configuration groups for its computer object to then be created in ADUC. Below are the configuration settings that we have set for our OOBE.</p>
 
 <img width="996" height="723" alt="ESP" src="https://github.com/user-attachments/assets/4520ac5d-3c27-4acb-9911-1a9cbaf66834" />
 
@@ -473,13 +473,13 @@ Both DC1 and SYNC1 were configured using VMware's bridged networking mode, allow
 
 Shift + F10
 
-I then launched PowerShell.Through the command line, I type powershell and then the following command to get the network adapters. Since the name of the adapter is "Wi-fi", that is the name of the Interface Alias we are going to use in our second command seen below. </p>
+I then launched PowerShell.Through the command line, I type powershell and then the following command to get the network adapters. Since the name of the adapter is "Wi-fi", that is the name of the InterfaceAlias we are going to use in our second command below. </p>
 
 <p>Get-NetAdapter</p>
 
 <p>Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses "10.0.0.200"</p>
 
-<p> By default, the Lenovo desktop received its network configuration through DHCP. To enable internal Active Directory name resolution, I manually configured the wireless adapter to use DC1 as its DNS server. Once the command was run I then ran the command ipconfig/all to see the network configuration and confirm that the device's DNS server is now the IP address of DC1. </p>
+<p> By default, the Lenovo desktop received its network configuration through DHCP. To enable internal Active Directory name resolution, I manually configured the wireless adapter to use DC1 as its DNS server. Once the command was run, I then ran the command ipconfig/all to see the network configuration and confirm that the device's DNS server is now the IP address of DC1. </p>
 
 <p>ipconfig /all</p>
 
@@ -488,11 +488,11 @@ I then launched PowerShell.Through the command line, I type powershell and then 
 
 <p>ping 10.0.0.200     Command to confirm communication with the DC1 server </p>
 
-<p>nslookup sgiedraitis.lab   Command to confirm DNS resolution with the AD domain server</p>
+<p>nslookup sgiedraitis.lab:   Command to confirm DNS resolution with the AD domain server</p>
 
 <p>nslookup google.com</p> Command to confirm successful external DNS resolution</p>
 
-<p>Test-NetConnection login.microsoftonline.com -Port 443  Command to confirm Microsoft cloud connectivity. The connectivity is successful if the result says True.</p>
+<p>Test-NetConnection login.microsoftonline.com -Port 443:  Command to confirm Microsoft cloud connectivity. The connectivity is successful if the result says True.</p>
 
 <p> After completing network validation, I exited PowerShell and Command Prompt to resume OOBE with the command "exit".</p>
 
