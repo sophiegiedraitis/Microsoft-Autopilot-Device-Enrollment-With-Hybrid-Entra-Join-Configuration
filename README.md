@@ -542,3 +542,38 @@ Once the ODJ blob is returned to Intune, the Lenovo desktop downloads and applie
 <p> When displayed, the Enrollment Status Page (ESP) provides visibility into three stages of provisioning.</p>
 
 <img width="698" height="145" alt="Screenshot 2026-12-26 145553" src="https://github.com/user-attachments/assets/2cb6af5b-224a-4061-8634-f967bea1ded1" />
+
+<h4> Microsoft Intune Admin Center</h4>
+
+<p>Navigate to Devices → All devices.
+
+Verify the following information:
+- Device name
+- Serial number
+- Enrollment date
+- Managed by Microsoft Intune
+- Primary user
+- Last check-in
+- Compliance status</p>
+
+<img width="1657" height="737" alt="cool" src="https://github.com/user-attachments/assets/cc987504-c301-44ba-b8f6-63e3ea94e04b" />
+
+<h4> Microsoft Entra admin center</h4>
+
+<p>Navigate to Identity → Devices → All devices.
+
+Verify the device's join type and registration status.
+Local device validation
+After completing provisioning and signing in, run the following command to verify the device's join state.</p>
+
+<p> dsregcmd /status 
+
++------------------------------------------------+
+| Device State                                   |
++------------------------------------------------+
+
+AzureAdJoined : YES
+EnterpriseJoined : NO
+DomainJoined : YES
+DomainName : <AD-DOMAIN>
+</p>
