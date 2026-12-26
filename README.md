@@ -5,19 +5,19 @@
 
 <h2>Project Overview</h2>
 
-<p></p>In this lab, we configure a hybrid identity environment by integrating on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync.We then configure Windows Autopilot and Microsoft Intune to automate device provisioning, enrollment, and domain joining through the Windows Out-of-Box Experience (OOBE). This includes configuring the Intune Connector for Active Directory, delegating organizational unit (OU) permissions, and deploying Autopilot and Domain Join configuration profiles.<p>
+<p></p>In this lab, we configured a hybrid identity environment by integrating on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID using Microsoft Entra Connect Sync. We then configured Windows Autopilot and Microsoft Intune to automate device provisioning, enrollment, and domain joining through the Windows Out-of-Box Experience (OOBE). This includes configuring the Intune Connector for Active Directory, delegating organizational unit (OU) permissions, and deploying Autopilot and Domain Join configuration profiles.<p>
 
 <h2>Lab Objectives</h2>
 
 <ul>
-  <li>Configure a hybrid identity environment.</li>
-  <li>Synchronize on-premises identities with Microsoft Entra ID.</li>
-  <li>Configure the Intune Connector for Active Directory.</li>
-  <li>Configure managed service account permissions and OU delegation.</li>
-  <li>Register devices with Windows Autopilot.</li>
-  <li>Configure automatic MDM enrollment.</li>
-  <li>Deploy a user-driven Microsoft Entra hybrid join profile.</li>
-  <li>Troubleshoot and validate device enrollment.</li>
+  <li>Configured a hybrid identity environment.</li>
+  <li>Synchronized on-premises identities with Microsoft Entra ID.</li>
+  <li>Configured the Intune Connector for Active Directory.</li>
+  <li>Configured managed service account permissions and OU delegation.</li>
+  <li>Registered devices with Windows Autopilot.</li>
+  <li>Configured automatic MDM enrollment.</li>
+  <li>Deployed a user-driven Microsoft Entra hybrid join profile.</li>
+  <li>Troubleshooted and validated device enrollment.</li>
 </ul>
 
 <h2>Technologies and Tools Used</h2>
